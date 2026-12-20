@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build KERF for Android without Gradle: aapt2 → javac → d8 → zipalign → apksigner.
+# Build Batten for Android without Gradle: aapt2 → javac → d8 → zipalign → apksigner.
 #   ANDROID_BUILD_TOOLS=/path/to/build-tools/36.x  ANDROID_JAR=/path/to/platforms/android-36/android.jar \
 #   KERF_KEYSTORE=/safe/place/kerf-release.jks KERF_KS_PASS=…  ./android/build.sh
 # Run `npm run build` in the repository root first. Keep the keystore out of the repository: every update

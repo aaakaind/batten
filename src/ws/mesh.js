@@ -267,7 +267,7 @@ async function fromVectorDialog(kind) {
 function boolean(op) {
   if (sel.length !== 2) { toast('Select exactly two objects (Shift-click)'); return; }
   const [a, b] = sel.map(find);
-  if (a.kind === 'import' || b.kind === 'import') { toast('Booleans work on KERF objects, not imported files', 'bad'); return; }
+  if (a.kind === 'import' || b.kind === 'import') { toast('Booleans work on Batten objects, not imported files', 'bad'); return; }
   const o = { id: uid('m'), name: `${a.name} ${op} ${b.name}`, kind: 'bool', op, a: clone(a), b: clone(b), pos: [0, 0, 0], rot: [0, 0, 0], scl: [1, 1, 1], mat: clone(a.mat) };
   mutate('Boolean ' + op, () => { M().objects = objs().filter(x => x !== a && x !== b); objs().push(o); sel.length = 0; sel.push(o.id); });
   buildPanel();

@@ -1,4 +1,4 @@
-KERF
+Batten
 Copyright (C) 2026 AKA IND Technologies Inc. (AI² Lab)
 
 This program is free software: you can redistribute it and/or modify it under the terms of
@@ -16,7 +16,7 @@ The built app (dist/) bundles the components below. Their full licence texts and
 notices are embedded at the end of dist/index.html and shown in the app under
 Pledge -> Licences. Each package's own LICENSE file is in node_modules after `npm install`.
 
-Component                     Licence            Use in KERF
+Component                     Licence            Use in Batten
 three.js                      MIT                3D viewport, rendering, GLB/STL/OBJ import and export
 three-mesh-bvh                MIT                spatial index for picking and mesh booleans
 three-bvh-csg                 MIT                fallback mesh booleans
@@ -68,8 +68,8 @@ Fonts
   subsets of them, which the OFL permits.
 
 Names and marks
-  "KERF", "AKA IND", "AKAIND", "AI² Lab", the KERF block mark and the AKA mark (src/assets/
+  "Batten", "AKA IND", "AKAIND", "AI² Lab", the Batten block mark and the AKA mark (src/assets/
   aka-mark.svg) identify the project and its publisher. The AGPL gives you the code, not the names
   or marks: if you ship a modified version, please call it something else and remove the marks so
   nobody mistakes it for an official release. "Rhino" and ".3dm" are used only to name a file
-  format KERF can read; KERF is not affiliated with Robert McNeel & Associates.
+  format Batten can read; Batten is not affiliated with Robert McNeel & Associates.

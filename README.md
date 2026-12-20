@@ -1,21 +1,24 @@
-# KERF
+# Batten
 
 **Open-source layout, vector, 3D and parametric CAD in one app — on the web, Windows, Linux and Android.**
 No account. No subscription. No tracking. Your files stay yours.
 
 `KF-01 · v0.2.0 · AGPL-3.0-or-later · an AI² Lab project by AKA IND Technologies Inc.`
 
-A kerf is the slot a saw leaves behind: the material taken away so a flat sheet can bend.
-KERF takes away what makes pro design software painful to own: the rent, the lock-in and the
-cancellation traps. It keeps the tools.
+A batten is the thin, springy strip a boatbuilder or draughtsman bends through fixed points to
+draw a fair curve: simple, flexible and yours. Batten keeps the tools of pro design software and
+drops what makes it painful to own: the rent, the lock-in and the cancellation traps.
+
+*Batten was called KERF until December 2026. `.kerf` files, the `kerf` repository and the app's
+internal ids keep the old name, so nothing you saved needs converting.*
 
 ---
 
 ## What is in v0.2
 
 Four workspaces share one document. A change in one shows up in the others.
-v0.2 pulls in proven open-source engines wherever one exists under a licence KERF can ship
-(see [Engines](#engines-kerf-stands-on)), instead of re-inventing them.
+v0.2 pulls in proven open-source engines wherever one exists under a licence Batten can ship
+(see [Engines](#engines-batten-stands-on)), instead of re-inventing them.
 
 | Workspace | Class of tool | What works today |
 |---|---|---|
@@ -42,7 +45,7 @@ Onshape feature for feature. Here is what is missing, so nobody has to find out 
 
 | Area | Not yet |
 |---|---|
-| Layout | Own justification engine (line breaking is the browser's; hyphenation is KERF's), OpenType feature controls, character styles, tables, footnotes, text wrap, CMYK and spot colour, PDF/X, EPUB, IDML import |
+| Layout | Own justification engine (line breaking is the browser's; hyphenation is Batten's), OpenType feature controls, character styles, tables, footnotes, text wrap, CMYK and spot colour, PDF/X, EPUB, IDML import |
 | Vector | Brushes, variable-width strokes, mesh and radial gradients, symbols, blends, text on a path, live effects, AI/EPS import |
 | Mesh | Polygon editing and sculpting, UV editing, subdivision modelling, animation. Rhino Breps only appear if the file carries render meshes (Rhino's default; not with *Save small*) |
 | CAD | Sketches on faces (sketches sit on the XY, XZ and YZ planes with an offset), splines and fillets inside the sketcher, assemblies and mates, sweep and loft, sheet metal, IGES import, drawings with section and detail views, real-time multi-user editing, version branching |
@@ -75,7 +78,7 @@ The build writes these files to `dist/`:
 | `pdf.worker.min.mjs` | PDF.js, fetched when you place a PDF page in Layout |
 | `fonts/*.ttf` | The typefaces, as TrueType, embedded (subset) into exported PDFs |
 | `kerf-<version>-source.zip` | The complete source, offered from inside the app (Pledge → Get the source) |
-| `embed/*.b64.txt` | Base64 copies of the kernel and source archive, for hosts that only serve text files. KERF falls back to them automatically |
+| `embed/*.b64.txt` | Base64 copies of the kernel and source archive, for hosts that only serve text files. Batten falls back to them automatically |
 
 **Deploy** by copying `dist/` to any static host. To link your public repository from the app,
 build with `KERF_SOURCE_URL=https://github.com/aaakaind/kerf npm run build` (official releases use `https://github.com/aaakaind/kerf`).
@@ -97,6 +100,8 @@ and have no updater, account or telemetry. Your files open and save through the 
 **Download:** [github.com/aaakaind/kerf/releases](https://github.com/aaakaind/kerf/releases) — every
 file is listed with its SHA-256 checksum in `SHA256SUMS.txt`.
 
+The v0.2.0 files were released under the old name, so they still start with `KERF-`.
+
 | Platform | File | Notes |
 |---|---|---|
 | Windows 10/11 (x64) | `KERF-0.2.0-win-x64.exe` | Installer: per-user, no admin rights, choose the folder, uninstall from Settings |
@@ -109,7 +114,7 @@ file is listed with its SHA-256 checksum in `SHA256SUMS.txt`.
 **Not code-signed yet.** Windows SmartScreen will say “Windows protected your PC” — choose
 *More info → Run anyway*. That warning is about the missing paid certificate, not the code: every
 byte is built from this repository. Signing comes when the project buys a certificate; it will
-never be a reason to charge for KERF.
+never be a reason to charge for Batten.
 
 Build them yourself:
 
@@ -182,7 +187,7 @@ scripts/
 
 The app is plain JavaScript modules bundled by esbuild. There is no framework and no server.
 
-### Engines KERF stands on
+### Engines Batten stands on
 
 Taken from other projects because their licences allow it, and credited in [NOTICE](NOTICE)
 and inside the app (Pledge → Licences):
@@ -204,18 +209,18 @@ and inside the app (Pledge → Licences):
 | [Electron](https://www.electronjs.org) | | MIT | the desktop window (desktop builds only) |
 
 Nothing proprietary, and nothing under a licence that would stop you from using, changing or
-sharing KERF. GPL-2.0-only code is avoided because it cannot be combined with the AGPL-3.0.
+sharing Batten. GPL-2.0-only code is avoided because it cannot be combined with the AGPL-3.0.
 
 ## Licence
 
-KERF is free software under the **GNU Affero General Public License v3.0 or later**
+Batten is free software under the **GNU Affero General Public License v3.0 or later**
 ([LICENSE](LICENSE)). Copyright © 2026 AKA IND Technologies Inc. (AI² Lab).
 
 In plain terms: use it for anything, including commercial work. Study it, change it, share it.
-If you run a modified KERF for other people over a network, you must offer them your source
-too. That is what stops anyone from taking KERF, closing it and renting it back.
+If you run a modified Batten for other people over a network, you must offer them your source
+too. That is what stops anyone from taking Batten, closing it and renting it back.
 
-**What you make with KERF is yours.** The licence covers the software, not your documents,
+**What you make with Batten is yours.** The licence covers the software, not your documents,
 drawings, models or exports.
 
 ## The Pledge
@@ -225,5 +230,5 @@ The full text is in [PLEDGE.md](PLEDGE.md) and inside the app.
 
 ## Contributing and support
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). If KERF saves you money and you want to give some back,
+See [CONTRIBUTING.md](CONTRIBUTING.md). If Batten saves you money and you want to give some back,
 [FUNDING.md](FUNDING.md) explains how it works: one-time, optional, no perks withheld.

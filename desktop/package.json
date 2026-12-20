@@ -1,8 +1,8 @@
 {
   "name": "kerf",
-  "productName": "KERF",
+  "productName": "Batten",
   "version": "0.2.0",
-  "description": "KERF \u2014 open-source layout, vector, 3D and parametric CAD. No accounts, no subscriptions, no telemetry.",
+  "description": "Batten \u2014 open-source layout, vector, 3D and parametric CAD. No accounts, no subscriptions, no telemetry.",
   "main": "main.js",
   "license": "AGPL-3.0-or-later",
   "author": {
@@ -34,7 +34,7 @@
   },
   "build": {
     "appId": "ca.akaind.kerf",
-    "productName": "KERF",
+    "productName": "Batten",
     "copyright": "\u00a9 2026 AKA IND Technologies Inc. \u00b7 AI\u00b2 Lab \u00b7 AGPL-3.0-or-later",
     "directories": {
       "output": "release",
@@ -51,12 +51,12 @@
     ],
     "asar": true,
     "asarUnpack": [],
-    "artifactName": "KERF-${version}-${os}-${arch}.${ext}",
+    "artifactName": "Batten-${version}-${os}-${arch}.${ext}",
     "afterPack": "scripts/after-pack.cjs",
     "fileAssociations": [
       {
         "ext": "kerf",
-        "name": "KERF document",
+        "name": "Batten document",
         "mimeType": "application/x-kerf"
       }
     ],
@@ -69,7 +69,7 @@
       "executableName": "kerf",
       "desktop": {
         "entry": {
-          "StartupWMClass": "KERF",
+          "StartupWMClass": "Batten",
           "Keywords": "design;layout;vector;cad;3d;"
         }
       },
@@ -91,7 +91,7 @@
     "win": {
       "icon": "build/icons/icon.ico",
       "signAndEditExecutable": false,
-      "executableName": "KERF"
+      "executableName": "Batten"
     },
     "nsis": {
       "oneClick": false,
@@ -99,11 +99,11 @@
       "allowToChangeInstallationDirectory": true,
       "installerIcon": "build/icons/icon.ico",
       "uninstallerIcon": "build/icons/icon.ico",
-      "shortcutName": "KERF",
+      "shortcutName": "Batten",
       "deleteAppDataOnUninstall": false
     },
     "portable": {
-      "artifactName": "KERF-${version}-portable.exe"
+      "artifactName": "Batten-${version}-portable.exe"
     },
     "publish": null
   },

@@ -1,4 +1,4 @@
-// KERF for Android — the same single-file app as the web and desktop builds, in a private WebView.
+// Batten for Android — the same single-file app as the web and desktop builds, in a private WebView.
 // Bundled files are served from the APK on a virtual https origin; every other request is refused.
 // Saving uses the system "Save to…" picker; opening files uses the system picker. No accounts, no tracking.
 // SPDX-License-Identifier: AGPL-3.0-or-later
@@ -120,7 +120,7 @@ public class MainActivity extends Activity {
                 fileCallback = cb;
                 Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("*/*"); // .kerf, .step, .3dm, .dxf have no reliable MIME types; KERF checks the file itself
+                i.setType("*/*"); // .kerf, .step, .3dm, .dxf have no reliable MIME types; Batten checks the file itself
                 if (params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE) i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
                 try { startActivityForResult(i, REQ_OPEN); } catch (ActivityNotFoundException e) { fileCallback = null; return false; }
                 return true;
@@ -174,7 +174,7 @@ public class MainActivity extends Activity {
     @Override
     public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); applyBarAppearance(); }
 
-    /** Back closes the top dialog in KERF if there is one; otherwise KERF stays in memory and the task goes to the background. */
+    /** Back closes the top dialog in Batten if there is one; otherwise Batten stays in memory and the task goes to the background. */
     private void handleBack() {
         web.evaluateJavascript("(window.__kerfBack ? window.__kerfBack() : false)", (v) -> { if (!"true".equals(v)) moveTaskToBack(true); });
     }

@@ -1,6 +1,6 @@
 # Roadmap
 
-KERF v0.2 is a foundation. This is the order of work to make it a real replacement for the
+Batten v0.2 is a foundation. This is the order of work to make it a real replacement for the
 paid tools, judged by what blocks professional use first. Each milestone ships as a free
 release under the same licence and the same [Pledge](PLEDGE.md).
 
@@ -46,7 +46,7 @@ The things a print shop will reject a file for.
 
 ## v0.7 · Work together, still without accounts
 
-- Peer-to-peer live editing over WebRTC with end-to-end encryption, no KERF server in the
+- Peer-to-peer live editing over WebRTC with end-to-end encryption, no Batten server in the
   middle
 - Comments and review mode
 - Named versions and branches inside the `.kerf` file
@@ -59,4 +59,4 @@ The things a print shop will reject a file for.
 - A plug-in API that cannot phone home
 - More tests, more file-format fixtures, more documentation
 
-Open an issue to argue for a different order. The roadmap belongs to the people using KERF.
+Open an issue to argue for a different order. The roadmap belongs to the people using Batten.

@@ -716,7 +716,7 @@ async function dataMerge() {
   const st = { template: 0 };
   let ta;
   const ok = await dialog({ title: 'Data merge', wide: true, body: (el) => {
-    el.append(h('p', null, 'Write {{field}} tokens in text frames on a template page, paste rows below (CSV or tab-separated, first row = field names), and KERF adds one finished page per row. The rows shown are examples — replace them with yours.'),
+    el.append(h('p', null, 'Write {{field}} tokens in text frames on a template page, paste rows below (CSV or tab-separated, first row = field names), and Batten adds one finished page per row. The rows shown are examples — replace them with yours.'),
       h('div', { class: 'fields' }, selectField({ label: 'Template page', value: 0, options: L().pages.map((p, i) => [i, `Page ${i + 1}`]), onChange: v => st.template = +v, span: 2 }),
         h('div', { class: 'field' }, h('span', { class: 'lbl' }, 'Rows from file'), h('button', { class: 'btn small', type: 'button', onclick: async () => { const f = await pickFile('.csv,.tsv,.txt'); if (f) ta.value = await readAsText(f); } }, 'Load CSV…'))),
       (ta = h('textarea', { class: 'inp', rows: 8, 'aria-label': 'Rows', style: { fontFamily: 'var(--mono)', fontSize: '12px' } })));

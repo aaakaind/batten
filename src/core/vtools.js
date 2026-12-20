@@ -2,14 +2,14 @@
 //   image trace  — imagetracerjs (public domain / Unlicense)
 //   DXF export   — @tarikjabiri/dxf (MIT)
 //   DXF import   — dxf-parser (MIT)
-// All functions work on KERF's subpath model: [{ closed, pts: [{x,y,ix,iy,ox,oy}] }] in px (1 px = 1 pt).
+// All functions work on Batten's subpath model: [{ closed, pts: [{x,y,ix,iy,ox,oy}] }] in px (1 px = 1 pt).
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import ImageTracer from 'imagetracerjs';
 import { DxfWriter, Units, LWPolylineFlags, point3d } from '@tarikjabiri/dxf';
 import DxfParser from 'dxf-parser';
 import * as G from './geom.js';
 
-export const MM_PER_PX = 25.4 / 72;   // KERF vector px are PostScript points
+export const MM_PER_PX = 25.4 / 72;   // Batten vector px are PostScript points
 const hex2 = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
 const toHex = (r, g, b) => '#' + hex2(r) + hex2(g) + hex2(b);
 
@@ -69,7 +69,7 @@ export function traceImage(img, o = {}) {
 }
 
 // ---------------------------------------------------------------- DXF export
-/** Exact conversion of one KERF subpath (cubic Béziers) to a clamped cubic B-spline. */
+/** Exact conversion of one Batten subpath (cubic Béziers) to a clamped cubic B-spline. */
 function subpathToSpline(sp, map) {
   const segs = [...G.segments(sp)]; if (!segs.length) return null;
   const cps = [map(segs[0][0], segs[0][1])];
@@ -91,7 +91,7 @@ function aci(hex) {
 
 /**
  * Build a DXF (R2000+, with handles and tables) from path items.
- * @param items  KERF vector items (only 'path' items are written)
+ * @param items  Batten vector items (only 'path' items are written)
  * @param o { units:'mm'|'in'|'px', curves:'polyline'|'spline', origin:{x,y,h} (artboard: DXF y-up from its bottom-left) }
  */
 export function dxfFromItems(items, o = {}) {
@@ -165,7 +165,7 @@ function deBoor(deg, knots, cps, t) {
 }
 
 /**
- * Parse DXF text into KERF path items (px, y-down). Supports LINE, LWPOLYLINE/POLYLINE (with bulges), CIRCLE, ARC,
+ * Parse DXF text into Batten path items (px, y-down). Supports LINE, LWPOLYLINE/POLYLINE (with bulges), CIRCLE, ARC,
  * ELLIPSE, SPLINE and INSERT (block references, recursively).
  */
 export function itemsFromDXF(text) {
@@ -223,7 +223,7 @@ export function itemsFromDXF(text) {
       }
     }
   };
-  // DXF is y-up in drawing units; KERF is y-down in px.
+  // DXF is y-up in drawing units; Batten is y-down in px.
   walk(dxf.entities, [s, 0, 0, -s, 0, 0], 0);
   return { items: out, stats, unitsMM: mm };
 }

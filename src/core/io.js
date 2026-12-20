@@ -1,5 +1,5 @@
 // File output that works everywhere: a normal browser download when standalone, the viewer's
-// save prompt when KERF runs inside a sandboxed viewer (with a .zip wrapper for formats that
+// save prompt when Batten runs inside a sandboxed viewer (with a .zip wrapper for formats that
 // viewer refuses, e.g. .stl / .step / .glb).
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { toast } from './ui.js';
@@ -14,7 +14,7 @@ function downloadsCap() {
   return capPromise;
 }
 /**
- * Fetch one of KERF's own files that sit next to the page. Some hosts only serve text, so each
+ * Fetch one of Batten's own files that sit next to the page. Some hosts only serve text, so each
  * binary may also be published as `<name>.b64.txt` (base64); that copy is tried second.
  * Returns the bytes, or throws with the last reason.
  */

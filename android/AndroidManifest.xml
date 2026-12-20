@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- KERF for Android. SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Batten for Android. SPDX-License-Identifier: AGPL-3.0-or-later -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="ca.akaind.kerf">
-    <!-- Declared so the WebView behaves the same on every Android version. KERF itself refuses every request
+    <!-- Declared so the WebView behaves the same on every Android version. Batten itself refuses every request
          that is not one of its own bundled files (see MainActivity.shouldInterceptRequest). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application

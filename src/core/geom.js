@@ -230,7 +230,7 @@ function arcToCubics(x1, y1, rx, ry, phiDeg, fa, fs, x2, y2) {
   }
   return out;
 }
-/** Parse an SVG document into KERF vector items (paths & basic shapes, nested transforms flattened). */
+/** Parse an SVG document into Batten vector items (paths & basic shapes, nested transforms flattened). */
 export function svgToSubpathItems(svgText) {
   const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
   const root = doc.documentElement; if (root.nodeName.toLowerCase() !== 'svg') throw new Error('Not an SVG file');

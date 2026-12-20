@@ -13,7 +13,7 @@ export function sampleDoc() {
     G.P(90, 90), G.P(222, 90), { x: 222, y: 268, ix: 222, iy: 268, ox: 222, oy: 268 + K }, { x: 240, y: 286, ix: 240 - K, iy: 286, ox: 240 + K, oy: 286 },
     { x: 258, y: 268, ix: 258, iy: 268 + K, ox: 258, oy: 268 }, G.P(258, 90), G.P(390, 90), G.P(390, 390), G.P(90, 390)] }] };
   const dots = [['#e3a72f', 150], ['#c8432b', 210], ['#2d5b8a', 270], ['#6b4428', 330]].map(([c, x], i) => ({ id: 'v-dot' + i, type: 'path', name: ['Ochre dot', 'Red dot', 'Blue dot', 'Walnut dot'][i], subpaths: G.ellipsePath(x, 438, 17, 17), fill: c, stroke: null, sw: 0 }));
-  const word = { id: 'v-word', type: 'text', name: 'Wordmark', x: 90, y: 64, text: 'KERF', font: 'Jost', size: 40, weight: 700, fill: '#1c1a17', stroke: null, sw: 0, align: 'start', ls: 0.04 };
+  const word = { id: 'v-word', type: 'text', name: 'Wordmark', x: 90, y: 64, text: 'Batten', font: 'Jost', size: 40, weight: 700, fill: '#1c1a17', stroke: null, sw: 0, align: 'start', ls: 0.04 };
   const spec = { id: 'v-spec', type: 'text', name: 'Spec line', x: 390, y: 64, text: 'KF-01 · OPEN TOOLS', font: 'IBM Plex Mono', size: 11, weight: 600, fill: '#625a4d', stroke: null, sw: 0, align: 'end', ls: 0.1 };
   // artboard 2: kerf-bending diagram (a plank with relief cuts) — built with Grid repeat
   const plank = { id: 'v-plank', type: 'path', name: 'Plank', subpaths: G.rectPath(40, 1100, 400, 60, 0), fill: '#dec498', stroke: '#1c1a17', sw: 1.5 };
@@ -59,7 +59,7 @@ export function sampleDoc() {
     { id: 'mA-folio', type: 'text', x: W / 2 - mm(10), y: H - mm(11), w: mm(20), h: mm(5), story: 'st-folio', cols: 1, gutter: 0, inset: 0, valign: 'center' },
   ] }];
   L.stories = {
-    'st-head': { text: '[kicker] KERF Field Notes · No. 1 · Shop methods', frames: ['mA-head'] },
+    'st-head': { text: '[kicker] Batten Field Notes · No. 1 · Shop methods', frames: ['mA-head'] },
     'st-folio': { text: '[folio] {page} / {pages}', frames: ['mA-folio'] },
     'st-cover': { text: '[kicker] Shop methods · sample document\n# Bending plywood without a factory\n[standfirst] Three ways to put a curve into sheet material with ordinary tools — and the one trick the Eameses used to make it industrial.', frames: ['f-cover-title'] },
     'st-cover-cap': { text: '^ The mark, drawn in Vector and placed live. Edit it there and this page follows.', frames: ['f-cover-cap'] },
@@ -107,5 +107,5 @@ In the early 1940s Charles and Ray Eames built a press in their apartment — th
 ## Planning the cuts
 Draw the board and its kerfs as a flat pattern before you touch the saw. One rectangle for the stock, one thin slot for a cut, then a grid repeat at your spacing: the drawing doubles as a cut list and, exported as SVG, as a file a laser or CNC router can run directly. Measure the inside radius you need, divide the arc length by the spacing from your test cut, and you have the number of kerfs.
 Mark which face is the back. The kerfs go on the face that becomes the inside of the curve, so they close as you bend; cut the wrong face and they open into gaps. It is the most common mistake in kerf work, and the most expensive.
-## Doing it in KERF
+## Doing it in Batten
 The bracket on the next page and the diagram at the back were drawn in the CAD and Vector workspaces of this same file. Change a variable, update the links, export the PDF. Nothing here was redrawn by hand.`;

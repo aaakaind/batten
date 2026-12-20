@@ -1,4 +1,4 @@
-// Windows: write KERF's icon and version information into KERF.exe with resedit (pure JS, so Linux CI needs no Wine).
+// Windows: write Batten's icon and version information into Batten.exe with resedit (pure JS, so Linux CI needs no Wine).
 // SPDX-License-Identifier: AGPL-3.0-or-later
 const fs = require('node:fs'); const path = require('node:path');
 exports.default = async function afterPack(ctx) {
@@ -13,7 +13,7 @@ exports.default = async function afterPack(ctx) {
   const gid = groups.length ? groups[0].id : 1; const lang = groups.length ? groups[0].lang : 1033;
   ResEdit.Resource.IconGroupEntry.replaceIconsForResource(res.entries, gid, lang, ico.icons.map((i) => i.data));
   const vi = ResEdit.Resource.VersionInfo.fromEntries(res.entries)[0] || ResEdit.Resource.VersionInfo.createEmpty();
-  const strings = { ProductName: 'KERF', FileDescription: 'KERF — open design tools', CompanyName: 'AKA IND Technologies Inc.', LegalCopyright: '© 2026 AKA IND Technologies Inc. · AGPL-3.0-or-later', OriginalFilename: `${name}.exe`, InternalName: 'KERF', ProductVersion: version.join('.'), FileVersion: version.join('.') };
+  const strings = { ProductName: 'Batten', FileDescription: 'Batten — open design tools', CompanyName: 'AKA IND Technologies Inc.', LegalCopyright: '© 2026 AKA IND Technologies Inc. · AGPL-3.0-or-later', OriginalFilename: `${name}.exe`, InternalName: 'Batten', ProductVersion: version.join('.'), FileVersion: version.join('.') };
   const langs = vi.getAllLanguagesForStringValues(); const target = langs.length ? langs[0] : { lang: 1033, codepage: 1200 };
   vi.setStringValues(target, strings); vi.setFileVersion(...version, target.lang); vi.setProductVersion(...version, target.lang);
   vi.outputToResourceEntries(res.entries);
