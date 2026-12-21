@@ -1,9 +1,9 @@
-# The KERF Pledge
+# The Batten Pledge
 
 Design software should be bought like a hammer, not leased like a car.
 
 These seven promises are written into the code and into this file. The source is open, so
-anyone can check that they hold, and anyone can fork KERF if they are ever broken. They apply
+anyone can check that they hold, and anyone can fork Batten if they are ever broken. They apply
 to every release published by AKA IND Technologies Inc. and its AI² Lab.
 
 1. **Free, with every tool.**
@@ -13,21 +13,21 @@ to every release published by AKA IND Technologies Inc. and its AI² Lab.
    Open it and work. There is nothing to sign up for, so there is nothing to cancel.
 
 3. **No subscription, no stored card, no auto-renewal.**
-   KERF never asks for payment details. If you ever chip in, it is a one-time contribution you
+   Batten never asks for payment details. If you ever chip in, it is a one-time contribution you
    choose, with no strings (see [FUNDING.md](FUNDING.md)).
 
 4. **No tracking.**
    No analytics, no telemetry, no third-party requests. The typefaces ship inside the app. The
-   only files KERF fetches are its own (the CAD kernel, and the source archive when you ask for
+   only files Batten fetches are its own (the CAD kernel, and the source archive when you ask for
    it), from the same place the app came from.
 
 5. **Your files are yours.**
    One open, documented JSON format ([FORMAT.md](FORMAT.md)), plus export to PDF, SVG, PNG,
-   HTML, STL, OBJ, GLB and STEP. Leaving is always one click. KERF claims no rights over
+   HTML, STL, OBJ, GLB and STEP. Leaving is always one click. Batten claims no rights over
    anything you make with it.
 
 6. **A licence that keeps it open.**
-   AGPL-3.0-or-later: use it, study it, change it, share it. Anyone who hosts a modified KERF
+   AGPL-3.0-or-later: use it, study it, change it, share it. Anyone who hosts a modified Batten
    for others must publish their changes, so nobody can wall it off and rent it back to you.
 
 7. **Works on your machine.**
@@ -43,7 +43,7 @@ to every release published by AKA IND Technologies Inc. and its AI² Lab.
 
 ## If a hosted copy breaks these promises
 
-KERF is open source, so other people can host it, including modified versions. This pledge
+Batten is open source, so other people can host it, including modified versions. This pledge
 covers releases from AKA IND Technologies Inc. If a copy you are using asks for an account, a
 card or tracking consent, it is not one of ours. The licence still guarantees you its source
 code: look for **Pledge → Get the source** in the app.

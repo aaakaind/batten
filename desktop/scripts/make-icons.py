@@ -1,4 +1,4 @@
-# KERF app icons from the block mark (72-unit grid): ink block, kerf slot cut from the top edge, ochre dot.
+# Batten app icons from the block mark (72-unit grid): ink block, kerf slot cut from the top edge, ochre dot.
 import sys, os
 from PIL import Image, ImageDraw
 INK=(28,26,23,255); IVORY=(243,238,228,255); OCHRE=(227,167,47,255)

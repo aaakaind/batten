@@ -19,4 +19,4 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYPES[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(await readFile(file));
   } catch { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); }
-}).listen(port, () => console.log(`KERF on http://localhost:${port}`));
+}).listen(port, () => console.log(`Batten on http://localhost:${port}`));

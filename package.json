@@ -1,7 +1,7 @@
 {
   "name": "kerf",
   "version": "0.2.0",
-  "description": "KERF — open-source layout, vector, 3D and parametric CAD in one browser app. No account, no subscription, no telemetry.",
+  "description": "Batten — open-source layout, vector, 3D and parametric CAD in one browser app. No account, no subscription, no telemetry.",
   "license": "AGPL-3.0-or-later",
   "private": true,
   "type": "module",

@@ -6,7 +6,7 @@ A `.kerf` file is one JSON object that holds all four workspaces. There is no bi
 container and no proprietary encoding: any language with a JSON parser can read and write it.
 Embedded images and fonts are stored as `data:` URLs inside `assets`.
 
-This document describes version 1. KERF reads older versions and fills missing parts with
+This document describes version 1. Batten reads older versions and fills missing parts with
 defaults (`migrate()` in `src/core/store.js`). Unknown keys are preserved on load and save, so
 other tools can add their own data under a namespaced key such as `"x-yourtool": {…}`.
 
@@ -72,7 +72,7 @@ are baked into the points. `fill` may also be a linear gradient:
 
 **text**
 ```json
-{ "id": "v-2", "type": "text", "x": 90, "y": 64, "text": "KERF", "font": "Jost", "size": 40, "weight": 700,
+{ "id": "v-2", "type": "text", "x": 90, "y": 64, "text": "Batten", "font": "Jost", "size": 40, "weight": 700,
   "italic": false, "ls": 0.04, "align": "start", "fill": "#1c1a17", "stroke": null, "sw": 0, "m": null }
 ```
 `x`, `y` is the baseline origin; `align` is `start`, `middle` or `end`; `ls` is letter spacing
@@ -129,7 +129,7 @@ paragraph per line:
 
 `view` and `drawing` frames keep a snapshot so the page renders without recomputing the
 model. **Update links** in Layout refreshes them. `snapFast: true` marks a snapshot made by the
-fast kernel; KERF replaces it once the precise kernel has loaded.
+fast kernel; Batten replaces it once the precise kernel has loaded.
 
 ## mesh
 
@@ -217,6 +217,6 @@ Plane axes (U, V, normal): `XY` = (X, Y, +Z), `XZ` = (X, Z, −Y), `YZ` = (Y, Z,
 
 ## Compatibility promise
 
-KERF will always open files written by earlier versions. When the format changes, `kerf` goes
+Batten will always open files written by earlier versions. When the format changes, `kerf` goes
 up by one and this document records what changed. A `.kerf` file is never encrypted, signed or
 tied to an account.

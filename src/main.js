@@ -1,4 +1,4 @@
-// KERF application shell: top bar, workspace tabs, rails, inspector panel, status bar, file menu, shortcuts.
+// Batten application shell: top bar, workspace tabs, rails, inspector panel, status bar, file menu, shortcuts.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { h, icon, toast, dialog, menu, closeMenu, registerCommand, openPalette, isTyping, pickFile, readAsText, modKey, confirmDialog, promptDialog, iconBtn } from './core/ui.js';
 import * as S from './core/store.js';
@@ -24,15 +24,15 @@ const redoBtn = iconBtn('redo', `Redo (${modKey}+Shift+Z)`, () => doRedo(), 'gho
 const fileBtn = h('button', { class: 'btn', type: 'button', 'aria-haspopup': 'menu', 'aria-label': 'File' }, h('span', { html: icon('menu', 16) }), h('span', { class: 'hide-xs' }, 'File'));
 const sheetBtn = iconBtn('sheet', 'Show panel', () => app.classList.toggle('sheet-open'), 'sheet-toggle');
 const bar = h('header', { class: 'bar' },
-  h('div', { class: 'brand' }, h('div', { class: 'mark', 'aria-hidden': 'true' }), h('div', null, h('div', { class: 'word' }, 'KERF'), h('div', { class: 'spec' }, `KF-01 · v${VERSION} · AI² Lab`))),
+  h('div', { class: 'brand' }, h('div', { class: 'mark', 'aria-hidden': 'true' }), h('div', null, h('div', { class: 'word' }, 'Batten'), h('div', { class: 'spec' }, `KF-01 · v${VERSION} · AI² Lab`))),
   tabs,
   h('div', { class: 'bar-actions' }, docName, undoBtn, redoBtn,
     iconBtn('cmd', `Commands (${modKey}+K)`, () => openPalette(() => current.id, WS_COLORS), 'ghost hide-xs'),
     fileBtn, sheetBtn,
-    h('button', { class: 'btn hide-sm', type: 'button', title: 'What KERF promises', onclick: () => showPledge() }, h('span', { html: icon('pledge', 16) }), 'Pledge')));
+    h('button', { class: 'btn hide-sm', type: 'button', title: 'What Batten promises', onclick: () => showPledge() }, h('span', { html: icon('pledge', 16) }), 'Pledge')));
 const rail = h('aside', { class: 'rail', 'aria-label': 'Tools' });
 // The rail stamp reads like a timber grade stamp: product, grade line, and the mill's mark (AKA IND).
-const railStamp = h('div', { class: 'stamp', 'aria-hidden': 'true' }, h('b', null, 'KERF'), h('span', null, 'Open tools · no rent'), h('i', { class: 'aka', html: akaSVG() }));
+const railStamp = h('div', { class: 'stamp', 'aria-hidden': 'true' }, h('b', null, 'Batten'), h('span', null, 'Open tools · no rent'), h('i', { class: 'aka', html: akaSVG() }));
 const stage = h('section', { class: 'stage', 'aria-label': 'Canvas' });
 const panel = h('aside', { class: 'panel', 'aria-label': 'Inspector' });
 const statusLeft = h('div', { class: 'left' });
@@ -85,7 +85,7 @@ function activate(id) {
 
 function refreshTitle() {
   docName.textContent = S.store.doc.name || 'Untitled';
-  document.title = 'KERF';
+  document.title = 'Batten';
 }
 
 function doUndo() { const l = S.undo(); if (l) toast('Undid ' + l); }
@@ -124,7 +124,7 @@ function fileMenu() {
     { label: 'Theme: light', run: () => setTheme('light') },
     { label: 'Theme: dark', run: () => setTheme('dark') },
     '-',
-    { label: 'The KERF Pledge', icon: 'pledge', run: showPledge },
+    { label: 'The Batten Pledge', icon: 'pledge', run: showPledge },
     { label: 'Keyboard shortcuts', icon: 'cmd', run: showShortcuts },
   ]);
 }
@@ -138,20 +138,20 @@ function showPledge() {
   const items = [
     ['Free, with every tool.', 'No trial, no tiers, no “pro” lock on core features. The same app for a student and a studio.'],
     ['No account.', 'Open it and work. There is nothing to sign up for, so there is nothing to cancel.'],
-    ['No subscription, no stored card, no auto-renewal.', 'KERF never asks for payment details. If you ever chip in, it is a one-time contribution you choose, with no strings.'],
+    ['No subscription, no stored card, no auto-renewal.', 'Batten never asks for payment details. If you ever chip in, it is a one-time contribution you choose, with no strings.'],
     ['No tracking.', 'No analytics, no telemetry, no third-party requests. Even the typefaces ship inside the app.'],
     ['Your files are yours.', 'One open, documented JSON format, plus export to PDF, SVG, PNG, STL, OBJ, GLB and STEP. Leaving is always one click.'],
-    ['A licence that keeps it open.', 'AGPL-3.0: use it, study it, change it, share it. Anyone who hosts a modified KERF must publish their changes, so nobody can wall it off and rent it back to you.'],
+    ['A licence that keeps it open.', 'AGPL-3.0: use it, study it, change it, share it. Anyone who hosts a modified Batten must publish their changes, so nobody can wall it off and rent it back to you.'],
     ['Works on your machine.', 'Everything runs locally once the page has loaded, including the CAD kernel.'],
   ];
-  dialog({ title: 'The KERF Pledge', body: h('div', { class: 'pledge' },
-    h('p', null, 'Design software should be bought like a hammer, not leased like a car. These promises are written into the code and into PLEDGE.md. The source is open, so anyone can check them, and anyone can fork KERF if they are ever broken.'),
+  dialog({ title: 'The Batten Pledge', body: h('div', { class: 'pledge' },
+    h('p', null, 'Design software should be bought like a hammer, not leased like a car. These promises are written into the code and into PLEDGE.md. The source is open, so anyone can check them, and anyone can fork Batten if they are ever broken.'),
     h('ol', null, items.map(([b, t], i) => h('li', null, h('span', { class: 'n' }, String(i + 1)), h('p', null, h('b', null, b), t)))),
-    h('div', { class: 'maker' }, h('span', { class: 'aka', html: akaSVG('AKA IND') }), h('p', { class: 'hint' }, `KERF ${VERSION} · made by AKA IND Technologies Inc. · an AI² Lab open-source project`, SOURCE_URL ? ` · Source: ${SOURCE_URL}` : ''))),
+    h('div', { class: 'maker' }, h('span', { class: 'aka', html: akaSVG('AKA IND') }), h('p', { class: 'hint' }, `Batten ${VERSION} · made by AKA IND Technologies Inc. · an AI² Lab open-source project`, SOURCE_URL ? ` · Source: ${SOURCE_URL}` : ''))),
     actions: [{ label: 'Licences', onClick: () => { showLicences(); return false; } }, { label: 'Get the source', onClick: () => { getSource(); return false; } }, { label: 'Close', primary: true }] });
 }
 function showLicences() {
-  const text = document.getElementById('kerf-notices')?.textContent?.trim() || 'KERF is licensed AGPL-3.0-or-later. Third-party notices are in the NOTICE file of the source.';
+  const text = document.getElementById('kerf-notices')?.textContent?.trim() || 'Batten is licensed AGPL-3.0-or-later. Third-party notices are in the NOTICE file of the source.';
   dialog({ title: 'Open-source licences', wide: true, body: h('pre', { class: 'notices' }, text), actions: [{ label: 'Close', primary: true }] });
 }
 // AGPL §13: every running copy offers its own complete source. The build places it next to the page.
@@ -183,8 +183,8 @@ function registerGlobalCommands() {
   g('file.sample', 'Open the sample project', loadSample, null, 'demo example');
   g('edit.undo', 'Undo', doUndo, `${modKey}+Z`);
   g('edit.redo', 'Redo', doRedo, `${modKey}+Shift+Z`);
-  g('app.pledge', 'Show the KERF Pledge', showPledge, null, 'license free open source');
-  g('app.source', 'Download KERF source code', getSource, null, 'agpl github repository code');
+  g('app.pledge', 'Show the Batten Pledge', showPledge, null, 'license free open source');
+  g('app.source', 'Download Batten source code', getSource, null, 'agpl github repository code');
   g('app.licences', 'Show open-source licences', showLicences, null, 'license notices third party credits');
   g('app.keys', 'Keyboard shortcuts', showShortcuts, null, 'help hotkeys');
   for (const [i, w] of WS.entries()) g('ws.' + w.id, `Go to ${w.label}`, () => activate(w.id), `Alt+${i + 1}`, 'workspace switch tab');

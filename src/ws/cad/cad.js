@@ -215,7 +215,7 @@ function stlBytes() {
   if (!result?.mesh) return null;
   const P = result.mesh.position, I = result.mesh.index; const n = I ? I.length / 3 : P.length / 9;
   const buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf);
-  const head = 'KERF binary STL · units: mm'; for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
+  const head = 'Batten binary STL · units: mm'; for (let i = 0; i < head.length; i++) dv.setUint8(i, head.charCodeAt(i));
   dv.setUint32(80, n, true); let o = 84;
   for (let t = 0; t < n; t++) {
     const id = [0, 1, 2].map(k => (I ? I[t * 3 + k] : t * 3 + k) * 3);
@@ -424,7 +424,7 @@ function buildPanel() {
   badgeEl = h('span', { class: 'badge' }); renderKernelBadge();
   panelEl.append(pane('Kernel', h('div', { class: 'btn-row' }, badgeEl),
     h('div', { class: 'field span3' }, h('span', { class: 'lbl' }, 'Mode'), segmented({ value: kernelPref, options: [{ value: 'auto', label: 'Precise when ready' }, { value: 'fast', label: 'Fast mesh only' }], onChange: v => { kernelPref = v; if (v !== 'fast') loadPrecise(); scheduleBuild(); } })),
-    occtState === 'failed' ? h('p', { class: 'hint' }, `The precise kernel could not start here (${occtError}). Download KERF and run it from any web server for fillets, shells and STEP.`) : null));
+    occtState === 'failed' ? h('p', { class: 'hint' }, `The precise kernel could not start here (${occtError}). Download Batten and run it from any web server for fillets, shells and STEP.`) : null));
   const f = selId && findF(selId);
   if (f) panelEl.append(featureEditor(f));
   panelEl.append(treePane(), varsPane());

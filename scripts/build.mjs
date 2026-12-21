@@ -1,4 +1,4 @@
-// Build KERF into a single self-contained HTML file (+ the compressed CAD kernel next to it).
+// Build Batten into a single self-contained HTML file (+ the compressed CAD kernel next to it).
 //   dist/index.html      full standalone page: open via any static web server
 //   dist/artifact.html   the same app as a page fragment (for hosts that supply <html>/<head>)
 //   dist/occt.wasm.gz    OpenCascade kernel, loaded on demand by the CAD workspace
@@ -60,7 +60,7 @@ const bundledPkgs = new Set();
 // shipped as separate files or fonts (not seen by the JS bundler)
 const EXTRA_PKGS = ['flatbush', 'flatqueue', 'opentype.js', 'tiny-inflate', 'string.prototype.codepointat', 'replicad-opencascadejs', '@salusoft89/planegcs', 'manifold-3d', 'rhino3dm', 'pdfjs-dist', '@fontsource-variable/jost', '@fontsource/jost', '@fontsource/ibm-plex-sans', '@fontsource/ibm-plex-mono'];
 function notices() {
-  const out = [`KERF ${VERSION} — Copyright (C) 2026 AKA IND Technologies Inc. (AI² Lab). Licensed AGPL-3.0-or-later.`,
+  const out = [`Batten ${VERSION} — Copyright (C) 2026 AKA IND Technologies Inc. (AI² Lab). Licensed AGPL-3.0-or-later.`,
     'This page bundles the following open-source components. Their licences and copyright notices follow.',
     'Engines shipped as separate, replaceable files next to this page: occt.wasm.gz (OpenCascade via replicad-opencascadejs, LGPL-2.1),',
     'planegcs.wasm (FreeCAD PlaneGCS, LGPL-2.1-or-later), manifold.wasm (Manifold, Apache-2.0), rhino3dm.wasm (rhino3dm, MIT),',
@@ -75,17 +75,17 @@ function notices() {
   return out.join('\n');
 }
 const BANNER = `<!--
-  KERF ${VERSION} — layout, vector, 3D and parametric CAD in one open tool.
+  Batten ${VERSION} — layout, vector, 3D and parametric CAD in one open tool.
   An AI² Lab project by AKA IND Technologies Inc. Licensed AGPL-3.0-or-later. Source: Pledge → Get the source${SOURCE_URL ? ' · ' + SOURCE_URL : ''}.
   No account. No subscription. No tracking. Bundled fonts (OFL-1.1) and libraries (MIT, ISC, LGPL-2.1 OpenCascade):
   full notices at the end of this file and under Pledge → Licences.
 -->`;
-// Start-up splash: the KERF block, then the maker's mark. main.js fades it once the workspaces are up.
+// Start-up splash: the Batten block, then the maker's mark. main.js fades it once the workspaces are up.
 const AKA_D = readFileSync(join(root, 'src/assets/aka-mark.svg'), 'utf8').match(/ d="([^"]+)"/)[1];
-const SPLASH = `<div id="kerf-boot" role="status" aria-label="KERF is starting"><div class="mk"></div><div class="wd">KERF</div><div class="sp">KF-01 · v${VERSION} · open tools · no rent</div><div class="by"><span class="aka"><svg viewBox="0 0 500 276" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${AKA_D}"/></svg></span>AKA IND Technologies Inc. · AI² Lab</div></div>`;
+const SPLASH = `<div id="kerf-boot" role="status" aria-label="Batten is starting"><div class="mk"></div><div class="wd">Batten</div><div class="sp">KF-01 · v${VERSION} · open tools · no rent</div><div class="by"><span class="aka"><svg viewBox="0 0 500 276" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${AKA_D}"/></svg></span>AKA IND Technologies Inc. · AI² Lab</div></div>`;
 async function once() {
   const [c, j] = await Promise.all([css(), js()]);
-  const body = `<title>KERF</title>\n<meta name="description" content="Open-source layout, vector, 3D and parametric CAD. No account, no subscription, no tracking.">\n<style>${c}</style>\n<noscript><p style="padding:24px">KERF needs JavaScript. Nothing is sent anywhere; it runs entirely in this page.</p></noscript>\n${SPLASH}\n<script type="module">${j}</script>\n<script type="text/plain" id="kerf-notices">\n${notices().replaceAll('</script', '<\\/script').replaceAll('<!--', '<\\!--')}\n</script>`;
+  const body = `<title>Batten</title>\n<meta name="description" content="Open-source layout, vector, 3D and parametric CAD. No account, no subscription, no tracking.">\n<style>${c}</style>\n<noscript><p style="padding:24px">Batten needs JavaScript. Nothing is sent anywhere; it runs entirely in this page.</p></noscript>\n${SPLASH}\n<script type="module">${j}</script>\n<script type="text/plain" id="kerf-notices">\n${notices().replaceAll('</script', '<\\/script').replaceAll('<!--', '<\\!--')}\n</script>`;
   writeFileSync(join(dist, 'artifact.html'), BANNER + '\n' + body);
   writeFileSync(join(dist, 'index.html'), `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${BANNER}\n${body}\n</head>\n<body></body>\n</html>\n`);
   const wasmSrc = require.resolve('replicad-opencascadejs/wasm');

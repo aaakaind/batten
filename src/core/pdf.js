@@ -136,7 +136,7 @@ export class PdfWriter {
   }
   /**
    * Resolve a CSS family/weight/style to an embedded subset font, or null (caller falls back to standard 14).
-   * Built-in KERF faces load from fonts/*.ttf; user fonts come from the document's font assets.
+   * Built-in Batten faces load from fonts/*.ttf; user fonts come from the document's font assets.
    */
   embeddedFont(family, weight = 400, italic = false) {
     const fam = firstFamily(family).toLowerCase(); const b = BUILTIN[fam];
@@ -209,7 +209,7 @@ export class PdfWriter {
     const gs = Object.values(this.gsNames).map(g => `/${g.name} ${g.id} 0 R`).join(' ');
     this.set(this.resId, `<< /ProcSet [/PDF /Text /ImageC /ImageB] /Font << ${fonts} >> /XObject << ${xo} >> /ExtGState << ${gs} >> >>`);
     this.set(pagesId, `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`);
-    const info = this.add(`<< /Producer ${pdfString('KERF (open source, AGPL-3.0)')} /Creator ${pdfString('KERF')} /Title ${pdfString(this.meta.title || 'Untitled')} /CreationDate ${pdfString(pdfDate())} >>`);
+    const info = this.add(`<< /Producer ${pdfString('Batten (open source, AGPL-3.0)')} /Creator ${pdfString('Batten')} /Title ${pdfString(this.meta.title || 'Untitled')} /CreationDate ${pdfString(pdfDate())} >>`);
     const catalog = this.add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
     // serialize
     const chunks = [enc.encode('%PDF-1.7\n%\xE2\xE3\xCF\xD3\n')]; let off = chunks[0].length; const offsets = [0];

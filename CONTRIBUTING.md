@@ -1,6 +1,6 @@
-# Contributing to KERF
+# Contributing to Batten
 
-Thank you. KERF is built in the open and every kind of help counts: bug reports, test files,
+Thank you. Batten is built in the open and every kind of help counts: bug reports, test files,
 documentation, translations, design critique and code.
 
 ## Ground rules
@@ -35,12 +35,12 @@ npm test         # build + headless browser smoke test
 ## Licence of contributions
 
 By contributing you agree that your contribution is licensed under the AGPL-3.0-or-later, the
-same licence as KERF. There is no contributor licence agreement and no copyright assignment.
+same licence as Batten. There is no contributor licence agreement and no copyright assignment.
 That means nobody, including AKA IND Technologies Inc., can later relicense your work under
 closed terms.
 
 ## Reporting a bug
 
 Include what you did, what you expected, what happened, your browser and, if you can, a
-`.kerf` file that shows it. KERF files are plain JSON, so check them for anything private
+`.kerf` file that shows it. Batten files are plain JSON, so check them for anything private
 before attaching.

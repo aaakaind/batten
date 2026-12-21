@@ -1,8 +1,8 @@
-/* KERF styles: AKA IND design tokens (Eames warmth, brutalist structure) and every component. */
+/* Batten styles: AKA IND design tokens (Eames warmth, brutalist structure) and every component. */
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* Layout concept: a stamped workbench — heavy 2px ink rules frame an ivory ground (brutalist structure, AI² Lab spec-sheet feel);
    four Eames dots colour-code the disciplines: Layout ochre, Vector signal red, Mesh Eames blue, CAD walnut.
-   Dial: Eames medium · Brutalist high · Avant-garde medium. The one break: the KERF wordmark runs up the tool rail like a timber grade stamp. */
+   Dial: Eames medium · Brutalist high · Avant-garde medium. The one break: the Batten wordmark runs up the tool rail like a timber grade stamp. */
 @font-face { font-family: "Jost"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(__FONT_JOST__) format("woff2"); }
 @font-face { font-family: "Jost"; font-style: italic; font-weight: 100 900; font-display: swap; src: url(__FONT_JOST_I__) format("woff2"); }
 @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(__FONT_PLEX_400__) format("woff2"); }

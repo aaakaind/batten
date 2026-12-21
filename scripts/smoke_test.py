@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# KERF smoke test: serves dist/, opens the app in headless Chromium and drives every workspace.
+# Batten smoke test: serves dist/, opens the app in headless Chromium and drives every workspace.
 # Usage: npm test   (or: python3 scripts/smoke_test.py after `npm run build`)
 # Needs: pip install playwright && playwright install chromium
 # SPDX-License-Identifier: AGPL-3.0-or-later
@@ -135,7 +135,7 @@ async def run(url):
         check('Manifold' in eng and 'watertight' in eng, 'Manifold boolean', eng[14:70])
 
         print('Pledge and source')
-        await palette(pg, 'show the kerf pledge'); await pg.wait_for_timeout(300)
+        await palette(pg, 'show the batten pledge'); await pg.wait_for_timeout(300)
         src = await download(pg, lambda: pg.click('.dialog button:has-text("Get the source")'), 'source.zip')
         names = zipfile.ZipFile(src).namelist()
         check(any(n.endswith('/LICENSE') for n in names) and any(n.endswith('src/main.js') for n in names), 'source archive downloads from the app', f'{len(names)} files')

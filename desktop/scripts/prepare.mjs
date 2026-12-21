@@ -10,4 +10,4 @@ cpSync(dist, join(here, 'web'), { recursive: true, filter: (src) => !/[\\/](embe
 for (const f of ['LICENSE', 'NOTICE']) copyFileSync(join(root, f), join(here, f));
 const v = JSON.parse(readFileSync(join(root, 'package.json'))).version; const pj = JSON.parse(readFileSync(join(here, 'package.json')));
 if (pj.version !== v) { pj.version = v; writeFileSync(join(here, 'package.json'), JSON.stringify(pj, null, 2) + '\n'); }
-console.log('web/ ready · KERF', v);
+console.log('web/ ready · Batten', v);

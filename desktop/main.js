@@ -1,4 +1,4 @@
-// KERF desktop shell (Windows + Linux). A thin, private window around the same single-file app as the web build.
+// Batten desktop shell (Windows + Linux). A thin, private window around the same single-file app as the web build.
 // No accounts, no telemetry, no auto-updater, no network needed. Files are served from inside the app over app://.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 'use strict';
@@ -7,7 +7,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { pathToFileURL } = require('node:url');
 
-const WEB = path.join(__dirname, 'web'); // the built KERF (index.html + on-demand engines)
+const WEB = path.join(__dirname, 'web'); // the built Batten (index.html + on-demand engines)
 const ORIGIN = 'app://kerf';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.gz': 'application/gzip', '.zip': 'application/zip', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png' };
 
@@ -15,8 +15,11 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true, codeCache: true } }]);
 
 // WebGL on machines without a usable GPU (VMs, remote desktops): fall back to the software rasteriser.
-// Safe here because the window only ever shows KERF's own files.
+// Safe here because the window only ever shows Batten's own files.
 app.commandLine.appendSwitch('enable-unsafe-swiftshader');
+// KERF was renamed Batten (Dec 2026). Keep the old user-data folder (autosave, recent files, window state) so an
+// upgrade finds its work. Must run before the single-instance lock and before anything touches userData.
+app.setPath('userData', path.join(app.getPath('appData'), 'KERF'));
 if (!app.requestSingleInstanceLock()) app.quit();
 
 function serveApp() {
@@ -36,7 +39,7 @@ let win = null;
 function createWindow() {
   win = new BrowserWindow({
     width: 1440, height: 920, minWidth: 900, minHeight: 600, show: false,
-    backgroundColor: '#f3eee4', title: 'KERF', icon: path.join(__dirname, 'build', 'icons', process.platform === 'win32' ? 'icon.ico' : 'icon-512.png'),
+    backgroundColor: '#f3eee4', title: 'Batten', icon: path.join(__dirname, 'build', 'icons', process.platform === 'win32' ? 'icon.ico' : 'icon-512.png'),
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, preload: path.join(__dirname, 'preload.js') },
   });
@@ -49,7 +52,7 @@ function createWindow() {
 }
 
 function menu() {
-  if (process.platform !== 'darwin') { Menu.setApplicationMenu(null); return; } // KERF has its own File menu and ⌘K palette
+  if (process.platform !== 'darwin') { Menu.setApplicationMenu(null); return; } // Batten has its own File menu and ⌘K palette
   Menu.setApplicationMenu(Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { role: 'viewMenu' }, { role: 'windowMenu' }]));
 }
 
@@ -59,10 +62,10 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((_wc, perm, cb) => cb(['clipboard-sanitized-write', 'fullscreen'].includes(perm)));
   session.defaultSession.on('will-download', (_e, item) => { // every save gets a native "Save as" dialog
     const ext = path.extname(item.getFilename()).slice(1);
-    item.setSaveDialogOptions({ title: 'Save from KERF', defaultPath: path.join(app.getPath('documents'), item.getFilename()), filters: ext ? [{ name: ext.toUpperCase(), extensions: [ext] }, { name: 'All files', extensions: ['*'] }] : [] });
+    item.setSaveDialogOptions({ title: 'Save from Batten', defaultPath: path.join(app.getPath('documents'), item.getFilename()), filters: ext ? [{ name: ext.toUpperCase(), extensions: [ext] }, { name: 'All files', extensions: ['*'] }] : [] });
   });
   createWindow();
 });
 app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
 app.on('window-all-closed', () => app.quit());
-process.on('uncaughtException', (e) => { dialog.showErrorBox('KERF', String(e?.stack || e)); });
+process.on('uncaughtException', (e) => { dialog.showErrorBox('Batten', String(e?.stack || e)); });

@@ -1,4 +1,4 @@
-// KERF UI kit: tiny DOM builder, icons, toasts, dialogs, menus, inspector fields, command palette.
+// Batten UI kit: tiny DOM builder, icons, toasts, dialogs, menus, inspector fields, command palette.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 export function h(tag, attrs, ...kids) {

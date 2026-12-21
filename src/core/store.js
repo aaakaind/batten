@@ -1,4 +1,4 @@
-// KERF document store: one open JSON document for all four workspaces, undo/redo, autosave.
+// Batten document store: one open JSON document for all four workspaces, undo/redo, autosave.
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { uid } from './ui.js';
 
@@ -73,8 +73,8 @@ export function replaceDoc(doc, fileName = null) {
   emit('doc', { reason: 'open' }); scheduleAutosave();
 }
 function migrate(doc) {
-  if (!doc || typeof doc !== 'object' || !doc.kerf) throw new Error('This is not a KERF document (missing "kerf" version field).');
-  if (doc.kerf > FORMAT_VERSION) throw new Error(`This file was made by a newer KERF (format v${doc.kerf}). Update KERF to open it.`);
+  if (!doc || typeof doc !== 'object' || !doc.kerf) throw new Error('This is not a Batten document (missing "kerf" version field).');
+  if (doc.kerf > FORMAT_VERSION) throw new Error(`This file was made by a newer Batten (format v${doc.kerf}). Update Batten to open it.`);
   const base = blankDoc(doc.name);
   for (const k of ['assets', 'vector', 'layout', 'mesh', 'cad']) doc[k] = { ...base[k], ...(doc[k] || {}) };
   doc.layout.styles = { ...defaultStyles(), ...(doc.layout.styles || {}) };
