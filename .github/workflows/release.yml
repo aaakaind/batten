@@ -1,4 +1,4 @@
-# Build every KERF package from this repository on GitHub's runners and publish them as a release.
+# Build every Batten package from this repository on GitHub's runners and publish them as a release.
 # Runs when a v* tag is pushed, or by hand: Actions → Release → Run workflow.
 # Android signing: add repository secrets KERF_KEYSTORE_B64 (base64 of the .jks) and KERF_KS_PASS.
 # Without them the release reuses the signed APK committed in android/prebuilt/ for that version.
@@ -82,11 +82,12 @@ jobs:
             echo "$KERF_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/kerf.jks"
             ANDROID_BUILD_TOOLS="$ANDROID_HOME/build-tools/36.1.0" ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" \
               KERF_KEYSTORE="$RUNNER_TEMP/kerf.jks" KERF_KS_PASS="$KERF_KS_PASS" ./android/build.sh
-            cp "android/out/KERF-$V-android.apk" apk/
+            cp "android/out/Batten-$V-android.apk" apk/
             rm -f "$RUNNER_TEMP/kerf.jks"
-          elif [ -f "android/prebuilt/KERF-$V-android.apk" ]; then
+          elif PRE=$(ls "android/prebuilt/Batten-$V-android.apk" "android/prebuilt/KERF-$V-android.apk" 2>/dev/null | head -1) && [ -n "$PRE" ]; then
+            # Prebuilt APKs from before the rename are named KERF-<version>; publish either under the Batten name.
             echo "No signing secrets: publishing the release-signed APK from android/prebuilt/"
-            cp "android/prebuilt/KERF-$V-android.apk" apk/
+            cp "$PRE" "apk/Batten-$V-android.apk"
           else
             echo "::warning::No signing secrets and no prebuilt APK for $V — the release will have no Android build."
           fi
@@ -113,5 +114,5 @@ jobs:
           if gh release view "$TAG" > /dev/null 2>&1; then
             gh release upload "$TAG" out/* --clobber
           else
-            gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "KERF $V" --notes-file "$NOTES"
+            gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "Batten $V" --notes-file "$NOTES"
           fi
