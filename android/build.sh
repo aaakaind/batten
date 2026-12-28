@@ -33,6 +33,6 @@ javac --release 17 -Xlint:-options -encoding UTF-8 -classpath "$ANDROID_JAR" -d 
 # 4 · align + sign (v2/v3 signatures)
 "$BT/zipalign" -p -f 4 "$OUT/kerf-unsigned.apk" "$OUT/kerf-aligned.apk"
 "$BT/apksigner" sign --ks "$KERF_KEYSTORE" --ks-key-alias kerf --ks-pass env:KERF_KS_PASS --key-pass env:KERF_KS_PASS \
-  --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --out "$OUT/KERF-$VERSION-android.apk" "$OUT/kerf-aligned.apk"
-"$BT/apksigner" verify --verbose "$OUT/KERF-$VERSION-android.apk" | head -6
-echo "built $OUT/KERF-$VERSION-android.apk ($(du -h "$OUT/KERF-$VERSION-android.apk" | cut -f1))"
+  --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --out "$OUT/Batten-$VERSION-android.apk" "$OUT/kerf-aligned.apk"
+"$BT/apksigner" verify --verbose "$OUT/Batten-$VERSION-android.apk" | head -6
+echo "built $OUT/Batten-$VERSION-android.apk ($(du -h "$OUT/Batten-$VERSION-android.apk" | cut -f1))"
