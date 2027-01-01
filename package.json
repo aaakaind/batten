@@ -24,17 +24,17 @@
     "hyphen": "^1.14.1",
     "imagetracerjs": "^1.2.6",
     "manifold-3d": "^3.5.5",
-    "paper": "^0.17.0",
+    "paper": "^0.17.1",
     "paperjs-offset": "^2.2.2",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
-    "replicad": "^1.2.1",
+    "replicad": "^1.2.2",
     "replicad-opencascadejs": "^1.2.1",
     "rhino3dm": "^8.35.0",
-    "three": "^0.187.0",
-    "three-bvh-csg": "^0.0.18",
-    "three-gpu-pathtracer": "^0.0.28",
-    "three-mesh-bvh": "^0.9.15",
+    "three": "^0.188.0",
+    "three-bvh-csg": "^0.0.19",
+    "three-gpu-pathtracer": "^0.0.31",
+    "three-mesh-bvh": "^0.10.1",
     "wawoff2": "^2.0.1"
   }
 }
